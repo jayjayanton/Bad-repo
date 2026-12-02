@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Page not found</title>
+</head>
+<body>
+  <h1>Page not found</h1>
+  <p id="legacy" hidden>The consultancy website has moved to <a id="target" href="https://jayjayanton.github.io/Andes-Applied-Research/">Andes Applied Research</a>.</p>
+  <script>
+    const prefix = '/Meridian-Insights/';
+    if (location.pathname.startsWith(prefix)) {
+      const destination = new URL('https://jayjayanton.github.io/Andes-Applied-Research/');
+      destination.pathname += location.pathname.slice(prefix.length);
+      destination.search = location.search;
+      destination.hash = location.hash;
+      document.querySelector('#legacy').hidden = false;
+      document.querySelector('#target').href = destination.href;
+      location.replace(destination.href);
+    }
+  </script>
+</body>
+</html>
